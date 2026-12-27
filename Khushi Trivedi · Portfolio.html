@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khushi Trivedi · Portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an information systems graduate student working at the intersection of supply chain and data. Visitors read an introduction, follow a timeline of roles from business studies through operations to data analysis, browse academic projects with GitHub links, and find skills, certifications and contact links. The look is elegant and professional, with a serif display face, deep navy ink and a muted teal accent. Similar to an online resume or CV site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBFBF9; --surface:#FFFFFF; --ink:#16233A; --text:#3B4556; --muted:#6B7486;
+  --accent:#1E5F5B; --rule:#D9DDE3; --chip:#EEF2F1;
+  --serif:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans:"Work Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161F; --surface:#161E2A; --ink:#EEF1F5; --text:#C9D0DA; --muted:#8F99A8;
+    --accent:#7DBDB5; --rule:#2A3443; --chip:#1D2734; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161F; --surface:#161E2A; --ink:#EEF1F5; --text:#C9D0DA; --muted:#8F99A8;
+  --accent:#7DBDB5; --rule:#2A3443; --chip:#1D2734; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px); scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); font-size:1.0625rem; line-height:1.6}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible, summary:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:2px}
+.wrap{max-width:980px; margin:0 auto; padding:0 1.5rem}
+h1,h2,h3{font-family:var(--serif); color:var(--ink); font-weight:600; line-height:1.15; margin:0}
+h2{font-size:clamp(2rem,4vw,2.6rem); margin-bottom:1.5rem}
+h3{font-size:1.5rem}
+section{padding:4.5rem 0; border-top:1px solid var(--rule)}
+
+/* header */
+.top{display:flex; justify-content:space-between; align-items:center; padding:1.25rem 0; font-size:.95rem}
+.top .mark{font-family:var(--serif); font-size:1.35rem; color:var(--ink); font-weight:600; text-decoration:none}
+.top nav{display:flex; gap:1.25rem; flex-wrap:wrap}
+.top nav a{color:var(--text); text-decoration:none}
+.top nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{padding:4.5rem 0 3.5rem}
+.hero h1{font-size:clamp(3.2rem,9vw,6.2rem); letter-spacing:-.01em; font-weight:500}
+.hero .lede{font-family:var(--serif); font-style:italic; font-size:clamp(1.4rem,2.6vw,1.9rem); color:var(--ink); max-width:34ch; margin:1rem 0 1.5rem; line-height:1.3}
+.hero .meta{color:var(--muted); margin:0 0 2rem}
+.btns{display:flex; gap:.75rem; flex-wrap:wrap}
+.btn{display:inline-block; padding:.7rem 1.3rem; border:1px solid var(--ink); color:var(--ink); text-decoration:none; font-weight:500; font-size:.95rem}
+.btn.primary{background:var(--ink); color:var(--bg)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary:hover{background:var(--accent); border-color:var(--accent)}
+
+/* path: the signature element */
+.path{margin-top:3.5rem; overflow-x:auto; padding-bottom:.5rem}
+.path ol{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(150px,1fr)); min-width:760px; position:relative}
+.path ol::before{content:""; position:absolute; left:0; right:0; top:9px; height:1px; background:var(--rule)}
+.path li{position:relative; padding-top:2rem; padding-right:1rem}
+.path li::before{content:""; position:absolute; top:3px; left:0; width:13px; height:13px; border-radius:50%; background:var(--bg); border:1.5px solid var(--accent)}
+.path li:last-child::before{background:var(--accent)}
+.path .stage{font-family:var(--serif); font-size:1.3rem; color:var(--ink); font-weight:600; display:block}
+.path .where{font-size:.9rem; color:var(--muted); display:block; line-height:1.4}
+
+/* about */
+.about{display:grid; grid-template-columns:1fr 1.6fr; gap:3rem}
+.about p{margin:0 0 1rem; max-width:62ch}
+.facts{margin:0; display:grid; gap:1rem}
+.facts div{border-left:2px solid var(--accent); padding-left:1rem}
+.facts dt{font-size:.85rem; color:var(--muted)}
+.facts dd{margin:0; color:var(--ink); font-weight:500}
+
+/* experience */
+.role{border-bottom:1px solid var(--rule)}
+.role summary{list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:.25rem 1rem; padding:1.25rem 0; align-items:baseline}
+.role summary::-webkit-details-marker{display:none}
+.role .title{font-family:var(--serif); font-size:1.45rem; color:var(--ink); font-weight:600}
+.role .org{grid-column:1; color:var(--text)}
+.role .when{grid-row:1; grid-column:2; color:var(--muted); font-size:.92rem; white-space:nowrap}
+.role .toggle{grid-row:2; grid-column:2; justify-self:end; font-size:.85rem; color:var(--accent)}
+.role .toggle::after{content:"Show details"}
+.role[open] .toggle::after{content:"Hide details"}
+.role ul{margin:0 0 1.5rem; padding-left:1.2rem; max-width:70ch}
+.role li{margin-bottom:.4rem}
+.group-label{font-family:var(--serif); font-style:italic; font-size:1.3rem; color:var(--muted); margin:2.5rem 0 .25rem}
+.group-label:first-of-type{margin-top:0}
+
+/* projects */
+.projects{display:grid; gap:2.5rem}
+.project{display:grid; grid-template-columns:200px 1fr; gap:2rem; padding-bottom:2.5rem; border-bottom:1px solid var(--rule)}
+.project:last-child{border-bottom:0; padding-bottom:0}
+.project .side{color:var(--muted); font-size:.92rem}
+.project .side strong{display:block; color:var(--ink); font-weight:500}
+.project p{margin:.75rem 0; max-width:64ch}
+.tags{display:flex; flex-wrap:wrap; gap:.4rem; margin:1rem 0}
+.tags span{background:var(--chip); color:var(--ink); font-size:.82rem; padding:.2rem .6rem; border-radius:2px}
+
+/* skills & certs */
+.two{display:grid; grid-template-columns:1fr 1fr; gap:3rem}
+.skill{margin-bottom:1.4rem}
+.skill h3{font-size:1.25rem; margin-bottom:.3rem}
+.skill p{margin:0}
+.certs{list-style:none; margin:0; padding:0}
+.certs li{display:flex; justify-content:space-between; gap:1rem; padding:.7rem 0; border-bottom:1px solid var(--rule)}
+.certs li span:first-child{color:var(--ink); font-weight:500}
+.certs li span:last-child{color:var(--muted); font-size:.92rem; text-align:right}
+
+/* beyond */
+.beyond{display:grid; grid-template-columns:repeat(3,1fr); gap:2rem}
+.beyond h3{font-size:1.35rem; margin-bottom:.5rem}
+.beyond p{margin:0}
+
+/* contact */
+.contact h2{font-size:clamp(2.4rem,6vw,3.8rem); font-weight:500; max-width:16ch}
+.contact .links{display:grid; gap:.6rem; margin-top:2rem; font-size:1.1rem}
+footer{padding:2rem 0 3rem; color:var(--muted); font-size:.88rem; border-top:1px solid var(--rule)}
+
+@media (max-width:760px){
+  .about,.two,.project{grid-template-columns:1fr; gap:1.5rem}
+  .beyond{grid-template-columns:1fr}
+  .top nav{display:none}
+  section{padding:3.5rem 0}
+  .role summary{grid-template-columns:1fr}
+  .role .when{grid-row:auto; grid-column:1}
+  .role .toggle{grid-row:auto; grid-column:1; justify-self:start}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">Khushi Trivedi</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Khushi Trivedi</h1>
+    <p class="lede">Turning operations data into decisions teams can trust.</p>
+    <p class="meta">MS Information Systems, Northeastern University · Boston, MA</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:trivedi.khu@northeastern.edu">Email me</a>
+      <a class="btn" href="https://github.com/kt413" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <div class="path" aria-label="My path so far">
+      <ol>
+        <li><span class="stage">Business</span><span class="where">BBA, Maharaja Sayajirao University</span></li>
+        <li><span class="stage">Marketing</span><span class="where">Campaign analytics at We Build Brands</span></li>
+        <li><span class="stage">Operations</span><span class="where">Procurement and ERP at Om Electromech and Mecpower</span></li>
+        <li><span class="stage">Data</span><span class="where">Data operations at NielsenIQ</span></li>
+        <li><span class="stage">Systems</span><span class="where">MS Information Systems, Northeastern</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="about">
+      <h2>About</h2>
+      <div>
+        <p>My path into information systems started on the business side. During my BBA, I tracked marketing campaigns in Google Analytics and saw how much better decisions get when they’re backed by data.</p>
+        <p>I carried that into operations, processing purchase orders and managing inventory, then supporting a Zoho ERP rollout for procurement. Most recently, at NielsenIQ, I validated large retail datasets for global FMCG clients.</p>
+        <p>Now I’m building the technical depth behind that experience at Northeastern, with SQL, data modeling and application development. My goal is to work where supply chain meets data, as a business, data or ERP analyst.</p>
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>MS Information Systems, expected Dec 2028</dd></div>
+          <div><dt>Focus</dt><dd>Supply chain, ERP systems and data analytics</dd></div>
+          <div><dt>Off the field</dt><dd>Former national handball athlete, 40+ medals</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <p class="group-label">Work</p>
+    <details class="role">
+      <summary><span class="title">Data Operations Analyst</span><span class="when">Apr 2026 – Jul 2026</span><span class="org">NielsenIQ, Vadodara, India</span><span class="toggle"></span></summary>
+      <ul>
+        <li>Analyzed retail data for global FMCG accounts, including Coca-Cola, PepsiCo and Reckitt, to produce client reports.</li>
+        <li>Validated datasets using SQL and Advanced Excel, catching errors before client delivery.</li>
+        <li>Built Pivot Table summaries to flag data anomalies and trends, reducing manual review time.</li>
+      </ul>
+    </details>
+    <details class="role">
+      <summary><span class="title">Freelance Event Coordinator</span><span class="when">May 2025 – Feb 2026</span><span class="org">AirVault (JET and CARGO), Vadodara, India</span><span class="toggle"></span></summary>
+      <ul>
+        <li>Planned logistics for 6 corporate events with 100+ attendees each, managing timelines, venues and budgets.</li>
+        <li>Coordinated catering and audio-visual vendors to deliver every event on schedule.</li>
+        <li>Represented the firm at industry seminars and roundtables, presenting company services to potential partners.</li>
+      </ul>
+    </details>
+    <details class="role">
+      <summary><span class="title">Back Office Executive</span><span class="when">Feb 2025 – Mar 2025</span><span class="org">Om Electromech Solutions, Vadodara, India</span><span class="toggle"></span></summary>
+      <ul>
+        <li>Prepared tax invoices, purchase orders and e-way bills in compliance with GST requirements.</li>
+        <li>Tracked vendor inventory in Excel to keep stock records accurate and prevent supply gaps.</li>
+        <li>Scheduled shipments with vendors and logistics partners to keep deliveries on time.</li>
+      </ul>
+    </details>
+    <details class="role">
+      <summary><span class="title">Library Assistant</span><span class="when">Oct 2023 – Mar 2024</span><span class="org">Campus Library, Maharaja Sayajirao University</span><span class="toggle"></span></summary>
+      <ul>
+        <li>Answered daily student and visitor questions on resources and borrowing policies.</li>
+        <li>Processed checkouts and returns at the front desk, keeping circulation records accurate.</li>
+        <li>Maintained patron access logs to support a secure study environment.</li>
+      </ul>
+    </details>
+
+    <p class="group-label">Internships</p>
+    <details class="role">
+      <summary><span class="title">Supply Chain Intern</span><span class="when">Jul 2025 – Nov 2025</span><span class="org">Mecpower Solutions Limited, Vadodara, India</span><span class="toggle"></span></summary>
+      <ul>
+        <li>Supported the Zoho ERP deployment to streamline procurement workflows and improve cost visibility.</li>
+        <li>Built Excel dashboards to track procurement status and timelines across projects.</li>
+        <li>Used MS Project to monitor resource allocation and flag schedule delays to the supply chain team.</li>
+      </ul>
+    </details>
+    <details class="role">
+      <summary><span class="title">Fundraising Intern</span><span class="when">Jun 2025 – Aug 2025</span><span class="org">Muskurahat Foundation, Mumbai, India</span><span class="toggle"></span></summary>
+      <ul>
+        <li>Reached out to prospective donors to raise funds for educational programs for underprivileged children.</li>
+        <li>Organized community drives to engage volunteers and local supporters.</li>
+      </ul>
+    </details>
+    <details class="role">
+      <summary><span class="title">Digital Marketing Intern</span><span class="when">Jun 2024 – Jan 2025</span><span class="org">We Build Brands (WBB), India</span><span class="toggle"></span></summary>
+      <ul>
+        <li>Tracked campaign metrics and SEO KPIs in Google Analytics, contributing to a 20% increase in organic reach.</li>
+        <li>Prepared weekly performance reports to help the team refine content strategy.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <article class="project">
+        <div class="side"><strong>Sep – Dec 2026</strong>Northeastern University<br>Team of 3</div>
+        <div>
+          <h3>CareLedger: Massachusetts Health Network Database</h3>
+          <p>A relational healthcare database in SQL Server that brings together patients, staff, appointments, visits, diagnoses, prescriptions, lab tests and billing across 26 normalized tables.</p>
+          <p>We designed the conceptual and logical models, then implemented stored procedures, views, triggers, indexes and AES-256 encryption for sensitive patient data. All data is synthetic.</p>
+          <div class="tags"><span>SQL Server</span><span>Data modeling</span><span>3NF</span><span>Tableau</span></div>
+          <a href="https://github.com/kt413/MassHealthNetwork-Database" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="side"><strong>Dec 2026</strong>Northeastern University<br>Team of 5</div>
+        <div>
+          <h3>ReCircuit: E-Waste Recycling Platform</h3>
+          <p>A Java Swing desktop app that tracks e-waste from consumer pickup through refurbishing, recycling and resale, rewarding consumers with points.</p>
+          <p>I built the Consumer Portal, covering pickup and complaint requests and reward points, plus the shared reporting dashboard, and contributed UML class and component diagrams.</p>
+          <div class="tags"><span>Java</span><span>Swing</span><span>JFreeChart</span><span>db4o</span><span>Git</span></div>
+          <a href="https://github.com/kt413/Recircuit" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+      <article class="project">
+        <div class="side"><strong>Jan – Mar 2024</strong>Maharaja Sayajirao University</div>
+        <div>
+          <h3>Agile Process Analysis of Zomato</h3>
+          <p>Mapped Zomato’s food delivery pipeline end to end using sprint planning and Kanban boards, then identified bottlenecks and proposed changes to improve delivery efficiency.</p>
+          <div class="tags"><span>Agile</span><span>Kanban</span><span>Process mapping</span></div>
+          <a href="https://github.com/kt413/zomato-agile-case-study" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="two">
+      <div>
+        <h2>Skills</h2>
+        <div class="skill"><h3>Data and reporting</h3><p>Advanced Excel (Pivot Tables, Macros, VBA), SQL, Power BI, Tableau, data validation</p></div>
+        <div class="skill"><h3>ERP and supply chain</h3><p>SAP MM, Zoho ERP, procurement tracking, inventory records, purchase orders, vendor coordination</p></div>
+        <div class="skill"><h3>Development</h3><p>Java, Swing, SQL Server, data modeling, Git and GitHub</p></div>
+        <div class="skill"><h3>Operations and coordination</h3><p>MS Project, Agile/Scrum, Kanban, process mapping, event logistics, stakeholder communication</p></div>
+      </div>
+      <div>
+        <h2>Certifications</h2>
+        <ul class="certs">
+          <li><span>Tableau</span><span>Udemy, Oct 2025</span></li>
+          <li><span>Power BI</span><span>Coursera, Jul 2025</span></li>
+          <li><span>AI Tools for Automation</span><span>Coursera, Jul 2025</span></li>
+          <li><span>SQL</span><span>Udemy, Jun 2025</span></li>
+          <li><span>Advanced MS Excel</span><span>IANT, Sep 2024</span></li>
+          <li><span>SAP MM</span><span>Henry Harvin Education, Aug 2024</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="beyond">
+    <h2>Beyond work</h2>
+    <div class="beyond">
+      <div><h3>Handball</h3><p>Former national handball athlete and West Zone gold medalist, with more than 40 athletic medals.</p></div>
+      <div><h3>Exam scribe</h3><p>Supported visually impaired students as a scribe during university examinations.</p></div>
+      <div><h3>Heritage events</h3><p>Committee member for the 21 Gun Salute Heritage Trust event at Laxmi Vilas Palace, Vadodara.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let’s talk about data, supply chain or your team’s next hire.</h2>
+    <div class="links">
+      <a href="mailto:trivedi.khu@northeastern.edu">trivedi.khu@northeastern.edu</a>
+      <a href="https://github.com/kt413" target="_blank" rel="noopener">github.com/kt413</a>
+    </div>
+  </section>
+
+  <footer>Khushi Trivedi · Boston, MA</footer>
+</div>
+</body>
+</html>
